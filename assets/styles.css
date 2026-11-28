@@ -233,7 +233,7 @@ body.gallery-lightbox-open { position:fixed; width:100%; overflow:hidden; }
 .region-tab-panel--empty { min-height:28vw; }
 .region-overview { padding:6vw 0 4vw; border-bottom:1px solid var(--rule); }
 .region-overview h2 { max-width:10em; margin:.15em 0 0; font-size:clamp(44px,5vw,76px); line-height:.92; }
-.region-overview > div:last-child { max-width:44em; margin-top:2rem; }
+.region-overview > div:last-child { width:100%; margin-top:2rem; }
 .region-overview > div:last-child p { margin:0 0 1.1em; font:300 21px/1.55 var(--serif); }
 .region-subtabs { padding-top:clamp(28px,3vw,48px); }
 .region-subtab-list { display:flex; flex-wrap:wrap; gap:10px; }
