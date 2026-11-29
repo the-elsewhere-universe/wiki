@@ -232,6 +232,7 @@ body.gallery-lightbox-open { position:fixed; width:100%; overflow:hidden; }
 .region-tab-panel > .region-feature:first-child { margin-top:6vw; }
 .region-tab-panel--empty { min-height:28vw; }
 .region-overview { padding:6vw 0 4vw; border-bottom:1px solid var(--rule); }
+.region-overview--environments { border-bottom-style:dashed; }
 .region-overview h2 { width:100%; margin:.15em 0 0; font-size:clamp(44px,5vw,76px); line-height:.92; }
 .region-overview > div:last-child { width:100%; margin-top:2rem; }
 .region-overview > div:last-child p { margin:0 0 1.1em; font:300 21px/1.55 var(--serif); }
