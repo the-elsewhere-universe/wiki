@@ -251,7 +251,7 @@ body.gallery-lightbox-open { position:fixed; width:100%; overflow:hidden; }
 .plant-card-visual::after { content:'Image forthcoming'; position:absolute; right:14px; bottom:12px; color:rgba(244,241,232,.72); font:600 9px/1 var(--sans); letter-spacing:.11em; text-transform:uppercase; }
 .plant-card-body { padding:18px 18px 22px; }
 .plant-card-meta { margin:0 0 8px; color:var(--muted); font:600 9px/1 var(--sans); letter-spacing:.11em; text-transform:uppercase; }
-.plant-card h3 { margin:0 0 10px; color:var(--moss); font:400 clamp(30px,3vw,42px)/.95 var(--display); }
+.plant-card h3 { margin:0 0 10px; color:var(--moss); font:400 clamp(30px,3vw,42px)/.95 var(--display); white-space:nowrap; }
 .plant-card-body > p:last-child { margin:0; color:#414740; font:300 15px/1.5 var(--serif); }
 .region-index { margin-top:10vw; }
 .region-index > p { font-size:10px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; }

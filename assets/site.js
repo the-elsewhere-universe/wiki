@@ -1,6 +1,22 @@
 const button = document.querySelector('.menu-button');
 const nav = document.querySelector('#site-nav');
 
+function fitPlantCardTitles(root = document) {
+  root.querySelectorAll('.plant-card h3').forEach((title) => {
+    if (!title.offsetParent) return;
+
+    title.style.removeProperty('font-size');
+    const naturalSize = Number.parseFloat(getComputedStyle(title).fontSize);
+    const availableWidth = title.clientWidth;
+    const requiredWidth = title.scrollWidth;
+
+    if (requiredWidth > availableWidth && requiredWidth > 0) {
+      const fittedSize = Math.max(24, naturalSize * (availableWidth / requiredWidth) * 0.98);
+      title.style.fontSize = `${Math.floor(fittedSize * 10) / 10}px`;
+    }
+  });
+}
+
 document.querySelectorAll('[data-tabs]').forEach((tabGroup) => {
   const tabList = tabGroup.querySelector(':scope > [role="tablist"]');
   const tabs = tabList ? [...tabList.querySelectorAll(':scope > [role="tab"]')] : [];
@@ -13,6 +29,7 @@ document.querySelectorAll('[data-tabs]').forEach((tabGroup) => {
       item.tabIndex = selected ? 0 : -1;
     });
     panels.forEach((panel) => { panel.hidden = panel.id !== tab.getAttribute('aria-controls'); });
+    requestAnimationFrame(() => fitPlantCardTitles(tabGroup));
     if (moveFocus) tab.focus();
   }
 
@@ -31,6 +48,9 @@ document.querySelectorAll('[data-tabs]').forEach((tabGroup) => {
     });
   });
 });
+
+document.fonts.ready.then(() => fitPlantCardTitles());
+window.addEventListener('resize', () => requestAnimationFrame(() => fitPlantCardTitles()));
 
 const articleHeader = document.querySelector('.article-page .article-hero');
 const articleLead = document.querySelector('.article-page .article-lead');
