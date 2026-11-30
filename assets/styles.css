@@ -243,7 +243,7 @@ body.gallery-lightbox-open { position:fixed; width:100%; overflow:hidden; }
 .region-subtab-list button:focus-visible { outline:2px solid var(--moss); outline-offset:3px; }
 .region-subtab-panel { min-height:clamp(52px,7vw,110px); }
 .region-subtab-panel[hidden] { display:none; }
-.plant-shelf { padding:clamp(28px,3vw,48px) 0 2vw; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:18px; }
+.plant-shelf { padding:clamp(28px,3vw,48px) 0 2vw; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
 .plant-card { overflow:hidden; border:1px solid var(--cream-border); border-radius:8px; background:var(--cream); box-shadow:0 10px 26px rgba(29,33,30,.045); }
 .plant-card-visual { position:relative; aspect-ratio:4/5; overflow:hidden; background:linear-gradient(155deg,#758178,var(--moss) 58%,#29362e); }
 .plant-card:nth-child(2n) .plant-card-visual { background:linear-gradient(155deg,#9a8e78,#59695d 58%,#293a33); }
@@ -296,6 +296,7 @@ body.gallery-lightbox-open { position:fixed; width:100%; overflow:hidden; }
   .fact-list { margin-top:3rem; }
   .fact-list { position:static; }
   .place-grid { grid-template-columns:1fr; gap:12vw; }
+  .plant-shelf { grid-template-columns:repeat(4,minmax(200px,1fr)); overflow-x:auto; padding-bottom:18px; }
   .place-card:nth-child(n) { margin-top:0; }
   .placeholder-landscape,.place-image { aspect-ratio:4/4.5; }
   .feature-image { min-height:80vw; }
