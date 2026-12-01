@@ -184,6 +184,20 @@ body.gallery-lightbox-open { position:fixed; width:100%; overflow:hidden; }
   html.view-transition-place .place-card--namarain a > p,html.view-transition-place.place-page--namarain .region-hero-copy > p:last-child { view-transition-name:namarain-description; }
   html.view-transition-plant .plant-card-link .plant-card-visual img,html.view-transition-plant .plant-article-page .article-lead img { view-transition-name:var(--plant-image-transition); }
   html.view-transition-plant .plant-card-link h3,html.view-transition-plant .plant-article-page .article-hero h1 { view-transition-name:var(--plant-title-transition); }
+  html.view-transition-plant .plant-article-page .article-hero .eyebrow { view-transition-name:plant-banner-eyebrow; }
+  html.view-transition-plant .plant-article-page .creature-summary { view-transition-name:plant-banner-summary; }
+  html.view-transition-plant .plant-article-page .record-status { view-transition-name:plant-banner-status; }
+  html.view-transition-plant .plant-article-page .article-facts { view-transition-name:plant-banner-facts; }
+  @keyframes plant-banner-reveal { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes plant-banner-dismiss { from { opacity:1; transform:translateY(0); } to { opacity:0; transform:translateY(14px); } }
+  @keyframes plant-facts-reveal { from { opacity:0; transform:translateX(24px); } to { opacity:1; transform:translateX(0); } }
+  @keyframes plant-facts-dismiss { from { opacity:1; transform:translateX(0); } to { opacity:0; transform:translateX(20px); } }
+  ::view-transition-new(plant-banner-eyebrow) { animation:plant-banner-reveal .42s .14s both cubic-bezier(.22,.72,.18,1); }
+  ::view-transition-new(plant-banner-summary) { animation:plant-banner-reveal .46s .2s both cubic-bezier(.22,.72,.18,1); }
+  ::view-transition-new(plant-banner-status) { animation:plant-banner-reveal .42s .27s both cubic-bezier(.22,.72,.18,1); }
+  ::view-transition-new(plant-banner-facts) { animation:plant-facts-reveal .48s .24s both cubic-bezier(.22,.72,.18,1); }
+  ::view-transition-old(plant-banner-eyebrow),::view-transition-old(plant-banner-summary),::view-transition-old(plant-banner-status) { animation:plant-banner-dismiss .3s both ease-in; }
+  ::view-transition-old(plant-banner-facts) { animation:plant-facts-dismiss .32s both ease-in; }
   ::view-transition-group(tharven-image) { animation-duration:.72s; animation-timing-function:cubic-bezier(.22,.72,.18,1); }
   ::view-transition-group(tharven-title) { animation-duration:.58s; animation-timing-function:cubic-bezier(.22,.72,.18,1); }
   ::view-transition-group(orra-image),::view-transition-group(taqer-image),::view-transition-group(namarain-image) { animation-duration:.82s; animation-timing-function:cubic-bezier(.22,.72,.18,1); }
