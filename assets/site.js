@@ -229,18 +229,50 @@ function isAllowedTransition(fromUrl, toUrl) {
     isOrraPlantTransition(fromUrl, toUrl);
 }
 
+function prepareTransition(fromUrl, toUrl) {
+  const root = document.documentElement;
+  root.classList.toggle('view-transition-place', isLandingPlaceTransition(fromUrl, toUrl));
+  root.classList.toggle('view-transition-plant', isOrraPlantTransition(fromUrl, toUrl));
+}
+
+function rememberOrraPlantPosition(destination) {
+  if (placeSlug(window.location.href) !== 'orra' || !plantSlug(destination)) return;
+  const selectedEnvironment = document.querySelector('.region-subtab-list [role="tab"][aria-selected="true"]');
+  sessionStorage.setItem('orra-plant-return-scroll', String(window.scrollY));
+  if (selectedEnvironment) sessionStorage.setItem('orra-plant-return-tab', selectedEnvironment.id);
+}
+
+function restoreOrraPlantPosition(source, transition) {
+  if (!plantSlug(source) || placeSlug(window.location.href) !== 'orra') return;
+  const savedTab = sessionStorage.getItem('orra-plant-return-tab');
+  const savedScroll = Number.parseFloat(sessionStorage.getItem('orra-plant-return-scroll'));
+  document.getElementById(savedTab)?.click();
+  if (!Number.isFinite(savedScroll)) return;
+
+  const previousRestoration = history.scrollRestoration;
+  history.scrollRestoration = 'manual';
+  window.scrollTo(0, savedScroll);
+  transition?.finished.finally(() => { history.scrollRestoration = previousRestoration; });
+}
+
 window.addEventListener('pageswap', (event) => {
   const destination = event.activation?.entry?.url;
-  if (event.viewTransition && (!destination || !isAllowedTransition(window.location.href, destination))) {
-    event.viewTransition.skipTransition();
+  if (!destination || !isAllowedTransition(window.location.href, destination)) {
+    event.viewTransition?.skipTransition();
+    return;
   }
+  prepareTransition(window.location.href, destination);
+  rememberOrraPlantPosition(destination);
 });
 
 window.addEventListener('pagereveal', (event) => {
   const source = window.navigation?.activation?.from?.url;
-  if (event.viewTransition && (!source || !isAllowedTransition(source, window.location.href))) {
-    event.viewTransition.skipTransition();
+  if (!source || !isAllowedTransition(source, window.location.href)) {
+    event.viewTransition?.skipTransition();
+    return;
   }
+  prepareTransition(source, window.location.href);
+  restoreOrraPlantPosition(source, event.viewTransition);
 });
 
 function updateHeroParallax() {
