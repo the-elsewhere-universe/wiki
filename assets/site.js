@@ -2,7 +2,7 @@ const button = document.querySelector('.menu-button');
 const nav = document.querySelector('#site-nav');
 
 function fitPlantCardTitles(root = document) {
-  root.querySelectorAll('.plant-card h3').forEach((title) => {
+  root.querySelectorAll('.plant-card h3, .plant-article-page .article-hero h1').forEach((title) => {
     if (!title.offsetParent) return;
 
     title.style.removeProperty('font-size');
@@ -11,7 +11,8 @@ function fitPlantCardTitles(root = document) {
     const requiredWidth = title.scrollWidth;
 
     if (requiredWidth > availableWidth && requiredWidth > 0) {
-      const fittedSize = Math.max(24, naturalSize * (availableWidth / requiredWidth) * 0.98);
+      const minimumSize = title.matches('.article-hero h1') ? 48 : 24;
+      const fittedSize = Math.max(minimumSize, naturalSize * (availableWidth / requiredWidth) * 0.98);
       title.style.fontSize = `${Math.floor(fittedSize * 10) / 10}px`;
     }
   });
@@ -214,8 +215,18 @@ function isLandingPlaceTransition(fromUrl, toUrl) {
     (Boolean(placeSlug(fromUrl)) && isLandingPage(toUrl));
 }
 
+function plantSlug(url) {
+  return new URL(url, window.location.href).pathname.match(/\/articles\/(cliffcord|glassgrass|redmat|stonecup|bendgrain|firehedge|treadbloom|emberfan|rainstar|fellglow|lakefringe|waterswell)\.html$/)?.[1];
+}
+
+function isOrraPlantTransition(fromUrl, toUrl) {
+  return (placeSlug(fromUrl) === 'orra' && Boolean(plantSlug(toUrl))) ||
+    (Boolean(plantSlug(fromUrl)) && placeSlug(toUrl) === 'orra');
+}
+
 function isAllowedTransition(fromUrl, toUrl) {
-  return isLandingToTharven(fromUrl, toUrl) || isLandingPlaceTransition(fromUrl, toUrl);
+  return isLandingToTharven(fromUrl, toUrl) || isLandingPlaceTransition(fromUrl, toUrl) ||
+    isOrraPlantTransition(fromUrl, toUrl);
 }
 
 window.addEventListener('pageswap', (event) => {
